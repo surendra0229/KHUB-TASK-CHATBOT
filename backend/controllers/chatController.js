@@ -1,4 +1,4 @@
-﻿const fs = require("fs");
+const fs = require("fs");
 const path = require("path");
 const mongoose = require("mongoose");
 const Chat = require("../models/Chat");
@@ -120,15 +120,18 @@ exports.sendMessage = async (req, res) => {
       });
     }
 
+    // Capture history BEFORE appending the new user message.
+    // This prevents a duplicate user turn at the end of the Groq context.
+    const historyBeforeNewMessage = [...chat.messages];
     chat.messages.push(createMessage("user", cleanedMessage));
 
     let aiResponse = "";
 
     try {
-      aiResponse = await generateAIResponse(cleanedMessage, chat.messages);
+      aiResponse = await generateAIResponse(cleanedMessage, historyBeforeNewMessage);
     } catch (error) {
       console.error("Groq Error:", error.message);
-      aiResponse = "Sorry, I could not generate a response right now.";
+      aiResponse = "Sorry, I could not generate a response right now. Please try again.";
     }
 
     chat.messages.push(createMessage("assistant", aiResponse));
@@ -221,12 +224,14 @@ exports.uploadAttachment = async (req, res) => {
       ? `Shared an image: ${safeFileName}`
       : `Uploaded a document: ${safeFileName}`;
 
+    // Capture history BEFORE appending the new user message.
+    const historyBeforeUpload = [...chat.messages];
     chat.messages.push(createMessage("user", userContent, attachment));
 
     let aiResponse = "";
 
     try {
-      aiResponse = await generateAIResponse(promptText, chat.messages);
+      aiResponse = await generateAIResponse(promptText, historyBeforeUpload);
     } catch (error) {
       console.error("Groq Error:", error.message);
       aiResponse = normalizedKind === "image"

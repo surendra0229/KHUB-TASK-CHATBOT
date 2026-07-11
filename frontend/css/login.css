@@ -1,110 +1,172 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
 }
 
-body{
-    background:#f5f7fb;
+body {
+  background: #f5f7fb;
 }
 
-.container{
-    display:flex;
-    height:100vh;
+.container {
+  display: flex;
+  min-height: 100vh;
 }
 
-.left-panel{
-    width:50%;
-    background:linear-gradient(135deg,#4f46e5,#2563eb);
-    color:white;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    padding:40px;
+.left-panel {
+  width: 50%;
+  background: linear-gradient(135deg, #4f46e5, #2563eb);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
 }
 
-.left-panel h1{
-    font-size:50px;
-    margin-bottom:20px;
+.left-panel h1 {
+  font-size: 50px;
+  margin-bottom: 20px;
 }
 
-.left-panel p{
-    text-align:center;
-    font-size:18px;
-    line-height:30px;
+.left-panel p {
+  text-align: center;
+  font-size: 18px;
+  line-height: 30px;
 }
 
-.right-panel{
-    width:50%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+.right-panel {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
 }
 
-.login-box{
-    width:420px;
-    background:white;
-    padding:40px;
-    border-radius:15px;
-    box-shadow:0 10px 30px rgba(0,0,0,.1);
+.login-box {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
-.login-box h2{
-    margin-bottom:30px;
-    text-align:center;
+.login-box h2 {
+  margin-bottom: 30px;
+  text-align: center;
 }
 
-.input-box{
-    position:relative;
-    margin-bottom:20px;
+.input-box {
+  position: relative;
+  margin-bottom: 20px;
 }
 
-.input-box i{
-    position:absolute;
-    top:16px;
-    left:15px;
-    color:#555;
+.input-box i {
+  position: absolute;
+  top: 16px;
+  left: 15px;
+  color: #555;
 }
 
-.input-box input{
-    width:100%;
-    padding:14px 15px 14px 45px;
-    border:1px solid #ccc;
-    border-radius:8px;
-    font-size:15px;
+.input-box input {
+  width: 100%;
+  padding: 14px 15px 14px 45px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.2s;
 }
 
-button{
-    width:100%;
-    padding:14px;
-    border:none;
-    background:#2563eb;
-    color:white;
-    font-size:16px;
-    border-radius:8px;
-    cursor:pointer;
-    transition:.3s;
+.input-box input:focus {
+  outline: none;
+  border-color: #2563eb;
 }
 
-button:hover{
-    background:#1d4ed8;
+button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
 }
 
-.register-link{
-    text-align:center;
-    margin-top:20px;
+button[type="submit"]:hover {
+  background: #1d4ed8;
 }
 
-.register-link a{
-    text-decoration:none;
-    color:#2563eb;
-    font-weight:600;
+button[type="submit"]:disabled {
+  background: #93c5fd;
+  cursor: not-allowed;
 }
 
-#message{
-    text-align:center;
-    margin-top:15px;
-    color:red;
+.register-link {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.register-link a {
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+#message {
+  text-align: center;
+  margin-top: 15px;
+  color: red;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .left-panel,
+  .right-panel {
+    width: 100%;
+  }
+
+  .left-panel {
+    padding: 40px 24px;
+    min-height: 220px;
+  }
+
+  .left-panel h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+
+  .left-panel p {
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .right-panel {
+    padding: 24px 16px 40px;
+    align-items: flex-start;
+  }
+
+  .login-box {
+    padding: 28px 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .left-panel h1 {
+    font-size: 26px;
+  }
+
+  .login-box h2 {
+    font-size: 1.3rem;
+  }
 }
