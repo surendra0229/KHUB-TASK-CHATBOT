@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Academix AI</title>
+  <link rel="stylesheet" href="./css/chat.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
+<body>
+  <div id="loadingScreen" class="loading-screen" aria-live="polite">
+    <div class="loader"></div>
+    <p>Preparing Academix AI...</p>
+  </div>
+
+  <div id="sidebarOverlay" class="sidebar-overlay" hidden></div>
+
+  <div class="app-shell" id="chatPage">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <div class="brand-icon"><i class="fa-solid fa-brain"></i></div>
+          <div>
+            <h2>Academix AI</h2>
+            <p>Smart assistant</p>
+          </div>
+        </div>
+
+        <button id="newChatBtn" class="primary-btn" type="button" aria-label="Start new chat" data-tooltip="New chat">
+          <i class="fa-solid fa-plus"></i>
+          <span>New Chat</span>
+        </button>
+
+        <label class="search-box" for="chatSearch">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="chatSearch" type="text" placeholder="Search chats" />
+        </label>
+
+        <div class="history-section">
+          <div class="section-title">Chat History</div>
+          <div id="chatHistory" class="chat-history"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="profile-card">
+          <div class="profile-avatar" id="profileAvatar"><i class="fa-solid fa-user"></i></div>
+          <div class="profile-details">
+            <h4 id="username">User</h4>
+            <p id="userEmail">email@example.com</p>
+          </div>
+          <button id="profileSettingsBtn" class="profile-settings-btn" type="button" aria-label="Open settings" data-tooltip="Settings">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+        </div>
+
+        <button id="logoutBtn" class="secondary-btn" type="button" data-tooltip="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="header-left">
+          <div class="bot-avatar"><i class="fa-solid fa-robot"></i></div>
+          <div>
+            <h2>Academix AI</h2>
+            <span class="status"><i class="fa-solid fa-circle"></i> Online</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="sidebarToggleBtn" class="icon-btn" type="button" aria-label="Collapse sidebar" data-tooltip="Toggle sidebar">
+            <i class="fa-solid fa-panel-left"></i>
+          </button>
+          <button class="icon-btn" id="themeToggleHeader" type="button" aria-label="Toggle theme" data-theme-toggle data-tooltip="Toggle theme">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </header>
+
+      <section id="chatMessages" class="chat-messages" aria-live="polite"></section>
+
+      <section class="composer">
+        <div class="composer-toolbar">
+          <button id="attachBtn" class="tool-btn" type="button" aria-label="Attach document" data-tooltip="Upload document">
+            <i class="fa-solid fa-paperclip"></i>
+          </button>
+          <button id="imageBtn" class="tool-btn" type="button" aria-label="Upload image" data-tooltip="Upload image">
+            <i class="fa-solid fa-image"></i>
+          </button>
+        </div>
+
+        <input id="fileInput" type="file" accept=".pdf,.doc,.docx,.txt" hidden />
+        <input id="imageInput" type="file" accept="image/jpg,image/jpeg,image/png,image/webp" hidden />
+
+        <div class="composer-input-row">
+          <textarea id="message" placeholder="Message Academix AI..." rows="1"></textarea>
+          <button id="sendBtn" class="send-btn" type="button" aria-label="Send message" data-tooltip="Send message">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+
+        <div id="uploadStatus" class="upload-status" aria-live="polite"></div>
+        <div id="imagePreviewBox" class="image-preview-box" hidden></div>
+        <p class="composer-hint">Press Enter to send • Shift + Enter for a new line</p>
+      </section>
+    </main>
+  </div>
+
+  <div id="settingsModal" class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <div class="settings-backdrop" data-close-modal></div>
+    <div class="settings-panel">
+      <div class="settings-header">
+        <div>
+          <h3 id="settingsTitle">Settings</h3>
+          <p>Personalize your workspace</p>
+        </div>
+        <button id="settingsCloseBtn" class="icon-btn" type="button" aria-label="Close settings" data-tooltip="Close settings">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="settings-body">
+        <div class="settings-card">
+          <div class="settings-card-title">Appearance</div>
+          <div class="settings-option">
+            <div>
+              <strong>Theme</strong>
+              <p>Switch between light and dark mode.</p>
+            </div>
+            <button id="settingsThemeToggle" class="switch-btn" type="button" data-theme-toggle data-tooltip="Toggle theme">
+              <span class="switch-label">Light</span>
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-card-title">Account</div>
+          <div class="settings-info-row">
+            <span>Username</span>
+            <strong id="settingsUsername">User</strong>
+          </div>
+          <div class="settings-info-row">
+            <span>Email</span>
+            <strong id="settingsEmail">email@example.com</strong>
+          </div>
+        </div>
+
+        <button id="settingsLogoutBtn" class="secondary-btn full-width" type="button" data-tooltip="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    if (window.marked) {
+      marked.setOptions({ breaks: true, gfm: true });
+    }
+  </script>
+  <script src="./js/chat.js"></script>
+</body>
+</html>
